@@ -1,6 +1,8 @@
 #!/usr/bin/env php
 <?php
 
+use function Differ\Parsers\parseFile;
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 $doc = <<<'DOC'
@@ -18,3 +20,8 @@ Options:
 DOC;
 
 $args = Docopt::handle($doc, ['version' => '0.1.0']);
+
+$firstData = parseFile($args['<firstFile>']);
+$secondData = parseFile($args['<secondFile>']);
+
+var_dump($firstData, $secondData);
