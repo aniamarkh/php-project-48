@@ -1,0 +1,15 @@
+{
+    "name": "hexlet/code",
+    "description": "Generate diff",
+    "type": "project",
+    "authors": [
+        {
+            "name": "anna",
+            "email": "aniamarkh.staff@exbo.ru"
+        }
+    ],
+    "require": {
+        "docopt/docopt": "^1.0"
+    },
+    "bin": ["bin/gendiff"]
+}
