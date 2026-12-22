@@ -13,6 +13,6 @@
     },
     "bin": ["bin/gendiff"],
     "autoload": {
-        "files": ["src/Parsers.php"]
+        "files": ["src/Parsers.php", "src/Differ.php"]
     }
 }

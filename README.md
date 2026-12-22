@@ -12,17 +12,34 @@
 - PHP
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/aniamarkh/php-project-48.git
 cd php-project-48
+composer install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Сравнение двух плоских JSON-файлов
+
+```bash
+./bin/gendiff file1.json file2.json
+```
+
+```text
+{
+  - follow: false
+  host: hexlet.io
+  - proxy: 123.234.53.22
+  - timeout: 50
+  + timeout: 20
+  + verbose: true
+}
+```
+
+Функция `genDiff()` принимает относительные или абсолютные пути и возвращает строку с различиями.
+
+[![Демонстрация gendiff](https://asciinema.org/a/eiXuDYvGbgErtSB1.svg)](https://asciinema.org/a/eiXuDYvGbgErtSB1)
 
 ---
 
