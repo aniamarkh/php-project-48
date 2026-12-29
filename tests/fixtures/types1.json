@@ -1,0 +1,9 @@
+{
+  "zero": 0,
+  "removedNull": null,
+  "sameNull": null,
+  "enabled": false,
+  "empty": "",
+  "number": 1,
+  "flag": true
+}

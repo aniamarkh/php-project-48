@@ -1,0 +1,14 @@
+{
+  + addedNull: null
+  empty: 
+  - enabled: false
+  + enabled: true
+  - flag: true
+  + flag: true
+  - number: 1
+  + number: 1
+  - removedNull: null
+  sameNull: null
+  - zero: 0
+  + zero: false
+}

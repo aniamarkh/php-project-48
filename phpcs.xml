@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="Gendiff">
+    <rule ref="PSR12"/>
+    <file>src</file>
+    <file>bin/gendiff</file>
+    <file>tests</file>
+    <file>scripts</file>
+    <arg name="extensions" value="php"/>
+</ruleset>
