@@ -3,7 +3,7 @@
 [![hexlet-check](https://github.com/aniamarkh/php-project-48/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/aniamarkh/php-project-48/actions)
 [![CI](https://github.com/aniamarkh/php-project-48/actions/workflows/ci.yml/badge.svg)](https://github.com/aniamarkh/php-project-48/actions/workflows/ci.yml)
 
-В этом проекте отрабатывается работа с коллекциями. Изучаются способы построения и обхода деревьев. Вы познакомитесь с разными форматами данных (json, yml), научитесь их парсить и формировать. Начнете писать тесты (PHPUnit) и освоите разработку через них. Познакомитесь с непрерывной интеграцией (CI) и элементами экстремального программирования (XP). Прокачаете ООП мышление.
+`gendiff` — утилита командной строки для сравнения двух плоских конфигурационных файлов в форматах JSON и YAML. Она показывает, какие ключи добавлены или удалены и у каких изменились значения. Для каждого изменения выводятся оба значения — сначала старое, затем новое.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/php
 Как это должно работать: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
@@ -24,16 +24,19 @@ make install
 
 ## Использование
 
-Сравнение двух плоских JSON-файлов
+Программа сравнивает плоские конфигурации в JSON и YAML. Формат каждого файла определяется по расширению `.json`, `.yml` или `.yaml`.
 
 ```bash
 ./bin/gendiff file1.json file2.json
+./bin/gendiff tests/fixtures/file1.yml tests/fixtures/file2.yaml
 ```
+
+Обе команды возвращают одинаковый результат.
 
 ```text
 {
   - follow: false
-  host: hexlet.io
+    host: hexlet.io
   - proxy: 123.234.53.22
   - timeout: 50
   + timeout: 20
@@ -43,7 +46,7 @@ make install
 
 Функция `genDiff()` принимает относительные или абсолютные пути и возвращает строку с различиями.
 
-[![Демонстрация gendiff](https://asciinema.org/a/eiXuDYvGbgErtSB1.svg)](https://asciinema.org/a/eiXuDYvGbgErtSB1)
+[![Сравнение JSON](https://asciinema.org/a/eiXuDYvGbgErtSB1.svg)](https://asciinema.org/a/eiXuDYvGbgErtSB1)
 
 ## Проверки
 

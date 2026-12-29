@@ -2,7 +2,22 @@
 
 namespace Differ\Differ;
 
-use function Differ\Parsers\parseFile;
+use RuntimeException;
+
+use function Differ\Parsers\parse;
+
+function readData(string $filepath): array
+{
+    $content = file_get_contents($filepath);
+
+    if ($content === false) {
+        throw new RuntimeException("Cannot read file: {$filepath}");
+    }
+
+    $format = strtolower(pathinfo($filepath, PATHINFO_EXTENSION));
+
+    return get_object_vars(parse($content, $format));
+}
 
 function stringify($value): string
 {
@@ -15,8 +30,8 @@ function stringify($value): string
 
 function genDiff(string $pathToFile1, string $pathToFile2): string
 {
-    $firstData = get_object_vars(parseFile($pathToFile1));
-    $secondData = get_object_vars(parseFile($pathToFile2));
+    $firstData = readData($pathToFile1);
+    $secondData = readData($pathToFile2);
     $keys = array_unique(array_merge(array_keys($firstData), array_keys($secondData)));
     $sortedKeys = $keys;
     asort($sortedKeys, SORT_STRING);
@@ -31,7 +46,7 @@ function genDiff(string $pathToFile1, string $pathToFile2): string
         }
 
         if ($firstData[$key] === $secondData[$key]) {
-            return "  {$key}: " . stringify($firstData[$key]);
+            return "    {$key}: " . stringify($firstData[$key]);
         }
 
         return "  - {$key}: " . stringify($firstData[$key])

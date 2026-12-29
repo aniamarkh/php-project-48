@@ -2,15 +2,14 @@
 
 namespace Differ\Parsers;
 
-use RuntimeException;
+use InvalidArgumentException;
+use Symfony\Component\Yaml\Yaml;
 
-function parseFile(string $filepath)
+function parse(string $content, string $format): object
 {
-    $content = file_get_contents($filepath);
-
-    if ($content === false) {
-        throw new RuntimeException("Cannot read file: {$filepath}");
-    }
-
-    return json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+    return match ($format) {
+        'json' => json_decode($content, false, 512, JSON_THROW_ON_ERROR),
+        'yml', 'yaml' => Yaml::parse($content, Yaml::PARSE_OBJECT_FOR_MAP),
+        default => throw new InvalidArgumentException("Unsupported format: {$format}"),
+    };
 }
