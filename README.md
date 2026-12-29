@@ -3,7 +3,7 @@
 [![hexlet-check](https://github.com/aniamarkh/php-project-48/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/aniamarkh/php-project-48/actions)
 [![CI](https://github.com/aniamarkh/php-project-48/actions/workflows/ci.yml/badge.svg)](https://github.com/aniamarkh/php-project-48/actions/workflows/ci.yml)
 
-`gendiff` — утилита командной строки для сравнения двух плоских конфигурационных файлов в форматах JSON и YAML. Она показывает, какие ключи добавлены или удалены и у каких изменились значения. Для каждого изменения выводятся оба значения — сначала старое, затем новое.
+`gendiff` сравнивает конфигурации в JSON и YAML на любом уровне вложенности. Знак `-` отмечает удалённые ключи, `+` отмечает добавленные. Если значение изменилось, утилита выводит сначала старое значение с `-`, затем новое с `+`.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/php
 Как это должно работать: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
@@ -24,14 +24,13 @@ make install
 
 ## Использование
 
-Программа сравнивает плоские конфигурации в JSON и YAML. Формат каждого файла определяется по расширению `.json`, `.yml` или `.yaml`.
+Формат каждого файла определяется по расширению `.json`, `.yml` или `.yaml`. По умолчанию результат выводится в формате `stylish`.
+
+### Плоские конфигурации
 
 ```bash
 ./bin/gendiff file1.json file2.json
-./bin/gendiff tests/fixtures/file1.yml tests/fixtures/file2.yaml
 ```
-
-Обе команды возвращают одинаковый результат.
 
 ```text
 {
@@ -44,11 +43,24 @@ make install
 }
 ```
 
+### Вложенные конфигурации
+
+```bash
+./bin/gendiff tests/fixtures/file1.json tests/fixtures/file2.json
+./bin/gendiff --format stylish tests/fixtures/file1.yml tests/fixtures/file2.yaml
+```
+
+Обе команды выводят [одинаковый дифф](tests/fixtures/stylish.diff). Если объект есть в обоих файлах, утилита сравнивает его ключи. Для добавленного или удалённого объекта знак ставится только перед именем самого объекта.
+
 Функция `genDiff()` принимает относительные или абсолютные пути и возвращает строку с различиями.
+
+### Демонстрации
 
 [![Сравнение JSON](https://asciinema.org/a/eiXuDYvGbgErtSB1.svg)](https://asciinema.org/a/eiXuDYvGbgErtSB1)
 
 [![Сравнение YAML](https://asciinema.org/a/Jx7DqoYF5N80nGG1.svg)](https://asciinema.org/a/Jx7DqoYF5N80nGG1)
+
+[![Сравнение вложенных конфигураций JSON и YAML](https://asciinema.org/a/eajy4M30ttspm2W2.svg)](https://asciinema.org/a/eajy4M30ttspm2W2)
 
 ## Проверки
 

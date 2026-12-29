@@ -16,7 +16,7 @@ final class DifferTest extends TestCase
         $fixtures = __DIR__ . '/fixtures/';
         $expected = rtrim(file_get_contents($fixtures . $expectedFile), "\r\n");
 
-        $actual = genDiff($fixtures . $firstFile, $fixtures . $secondFile);
+        $actual = genDiff($fixtures . $firstFile, $fixtures . $secondFile, 'stylish');
 
         $this->assertSame($expected, $actual);
     }
@@ -24,8 +24,9 @@ final class DifferTest extends TestCase
     public static function diffProvider(): array
     {
         return [
-            'added, removed, changed and unchanged keys' => ['file1.json', 'file2.json', 'flat.diff'],
-            'flat YAML files' => ['file1.yml', 'file2.yaml', 'flat.diff'],
+            'nested JSON files' => ['file1.json', 'file2.json', 'stylish.diff'],
+            'nested YAML files' => ['file1.yml', 'file2.yaml', 'stylish.diff'],
+            'lists are values' => ['lists1.json', 'lists2.json', 'lists.diff'],
             'same data in JSON and YAML' => ['file1.json', 'file1.yml', 'same.diff'],
             'reversed files' => ['file2.json', 'file1.json', 'reversed.diff'],
             'same data in a different order' => ['file1.json', 'reordered.json', 'same.diff'],
@@ -37,7 +38,7 @@ final class DifferTest extends TestCase
     public function testRelativePaths(): void
     {
         $originalDirectory = getcwd();
-        $expected = rtrim(file_get_contents(__DIR__ . '/fixtures/flat.diff'), "\r\n");
+        $expected = rtrim(file_get_contents(__DIR__ . '/fixtures/stylish.diff'), "\r\n");
         chdir(__DIR__);
 
         try {

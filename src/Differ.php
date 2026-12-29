@@ -34,6 +34,14 @@ function buildDiff(array $firstData, array $secondData): array
             return ['key' => $key, 'type' => 'removed', 'value' => $firstData[$key]];
         }
 
+        if (is_object($firstData[$key]) && is_object($secondData[$key])) {
+            return [
+                'key' => $key,
+                'type' => 'nested',
+                'children' => buildDiff(get_object_vars($firstData[$key]), get_object_vars($secondData[$key])),
+            ];
+        }
+
         if ($firstData[$key] === $secondData[$key]) {
             return ['key' => $key, 'type' => 'unchanged', 'value' => $firstData[$key]];
         }
