@@ -48,6 +48,8 @@ make install
 
 [![Сравнение JSON](https://asciinema.org/a/eiXuDYvGbgErtSB1.svg)](https://asciinema.org/a/eiXuDYvGbgErtSB1)
 
+[![Сравнение YAML](https://asciinema.org/a/Jx7DqoYF5N80nGG1.svg)](https://asciinema.org/a/Jx7DqoYF5N80nGG1)
+
 ## Проверки
 
 Для покрытия требуется Xdebug с режимом `coverage` или PCOV. В GitHub Actions Xdebug подключается через `setup-php`.
